@@ -1,0 +1,59 @@
+[
+ {
+  "component": "kernelcache",
+  "evidence": [
+   "unique tfp0 task conversion instruction sequence"
+  ],
+  "id": "kernel.tfp0.task-conversion",
+  "offset": 52373716,
+  "originalBytes": "1f0009eb",
+  "replacementBytes": "ff031feb",
+  "summary": "Make the task-conversion success edge unconditional"
+ },
+ {
+  "component": "kernelcache",
+  "evidence": [
+   "unique tfp0 PID-zero gate instruction sequence"
+  ],
+  "id": "kernel.tfp0.pid-zero",
+  "offset": 57665452,
+  "originalBytes": "f7070034",
+  "replacementBytes": "1f2003d5",
+  "summary": "Let task_for_pid continue when PID is zero"
+ },
+ {
+  "component": "kernelcache",
+  "evidence": [
+   "unique tfp0 kernel-map panic instruction sequence"
+  ],
+  "id": "kernel.tfp0.kernel-map",
+  "offset": 52380220,
+  "originalBytes": "41010054",
+  "replacementBytes": "0a000014",
+  "summary": "Skip the userspace kernel_pmap panic"
+ },
+ {
+  "component": "kernelcache",
+  "evidence": [
+   "zero-filled executable padding after the Sandbox and Valeria reservations",
+   "kernel_task recovered from the unique task-conversion ADRP/LDR pair",
+   "vm_kernel_slide recovered from the unique kernel slide log call"
+  ],
+  "id": "kernel.tfp0.dyld-info-cave",
+  "offset": 61068604,
+  "originalBytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "replacementBytes": "c891fed008d545f99f0208ebc1000054e891feb0085940f9df0200f9c80600f98efcdf1788f241f9c80200f988f641f9c80600f989fcdf17",
+  "summary": "kernel_task-scoped TASK_DYLD_INFO slide shim"
+ },
+ {
+  "component": "kernelcache",
+  "evidence": [
+   "unique TASK_DYLD_INFO result construction"
+  ],
+  "id": "kernel.tfp0.dyld-info-slide-scoped",
+  "offset": 52676484,
+  "originalBytes": "88f241f9",
+  "replacementBytes": "6e032014",
+  "summary": "Route TASK_DYLD_INFO through the kernel_task-scoped slide shim"
+ }
+]

@@ -178,7 +178,8 @@ def main():
     # kernel = boot-jit + ramdisk records
     p = IM4P(open(osbcfg.ipsw('KernelCache'), 'rb').read()); p.payload.decompress()
     raw = bytearray(p.payload.output().data)
-    recs = kpf.load_records([osbcfg.rec('kernel-boot-jit.json'), osbcfg.patch('kernel-ramdisk.json'),
+    recs = kpf.load_records([osbcfg.rec('kernel-boot-jit.json'), osbcfg.rec('kernel-tfp0.json'),
+                             osbcfg.rec('kernel-exception-port.json'), osbcfg.patch('kernel-ramdisk.json'),
                              osbcfg.patch('kernel-osb.json')],
                             exclude_prefixes=("kernel.identity",))
     words = kpf.records_to_words(bytes(raw), recs)

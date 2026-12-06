@@ -1,0 +1,16 @@
+[
+ {
+  "component": "kernelcache",
+  "evidence": [
+   "only function referencing com.apple.security.only-one-exception-port: 0x31f4f7c",
+   "all 3 ADRP+LDRB loads in it read 0xbd3158 (__DATA_CONST, value 1)",
+   "a load of it is tested by TBZ/TBNZ #0: one edge reaches MOV W2,#6 ; BL at 0x31f5248",
+   "the other edge skips that call and turns the loaded register into KERN_DENIED (SBFX/MOV #0x35/AND W0)"
+  ],
+  "id": "kernel.exception-port.behavior-enforcement",
+  "offset": 12398936,
+  "originalBytes": "01",
+  "replacementBytes": "00",
+  "summary": "Ignore non-identity-protected exception-port registrations instead of killing the caller"
+ }
+]
